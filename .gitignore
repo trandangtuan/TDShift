@@ -1,3 +1,6 @@
 fonts/
 css/fonts.css
 dist/
+npm/
+*.tgz
+node_modules/
