@@ -1,0 +1,42 @@
+/* ---------- product card ---------- */
+.td-product { position: relative; display: flex; flex-direction: column; width: 100%; padding: 0; border: 0; border-radius: var(--td-radius-md); overflow: hidden; background: var(--td-surface); box-shadow: var(--td-shadow-sm); text-align: left; color: inherit; text-decoration: none; transition: box-shadow .2s, transform .15s; }
+button.td-product:hover, a.td-product:hover { box-shadow: var(--td-shadow-md); }
+button.td-product:active { transform: scale(.99); }
+/* the image never stretches the card: fixed 3:4 box, picture cropped to fit */
+.td-product__media { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--td-surface-2); }
+.td-product__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.td-product__badge { position: absolute; top: 8px; left: 8px; }
+.td-product__corner { position: absolute; top: 8px; right: 8px; }
+.td-product__body { display: grid; gap: 2px; padding: 10px 12px 12px; }
+.td-product__name { font-size: var(--td-text-sm); font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.td-product__meta { font-size: var(--td-text-xs); color: var(--td-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.td-price { font-weight: 700; color: var(--td-primary-700); font-size: var(--td-text-md); }
+.td-product[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--td-primary-500), var(--td-shadow-md); }
+.td-product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+@media (min-width: 768px) { .td-product-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; } }
+
+/* ---------- tabs (scrollable pills) ---------- */
+.td-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px; margin: 0 -2px; }
+.td-tabs::-webkit-scrollbar { display: none; }
+.td-tabs button { flex: none; min-height: 38px; padding: 0 16px; border: 1px solid var(--td-line-strong); border-radius: var(--td-radius-pill); background: var(--td-surface); color: var(--td-text-2); font-weight: 600; font-size: var(--td-text-sm); }
+.td-tabs button:hover { border-color: var(--td-primary-300); }
+.td-tabs button[aria-selected='true'] { background: var(--td-text); border-color: var(--td-text); color: #fff; }
+.td-tabs button small { margin-left: 4px; opacity: .7; font-weight: 400; }
+
+/* ---------- chips (choose one / several, e.g. sizes) ---------- */
+.td-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.td-chip { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 40px; padding: 0 12px; border: 1px solid var(--td-line-strong); border-radius: 10px; background: var(--td-surface); font-weight: 600; font-size: var(--td-text-sm); color: var(--td-text); }
+.td-chip:hover { border-color: var(--td-primary-400); }
+.td-chip[aria-pressed='true'] { border-color: var(--td-primary-600); background: var(--td-primary-50); color: var(--td-primary-700); box-shadow: inset 0 0 0 1px var(--td-primary-600); }
+.td-chip__x { display: inline-grid; place-items: center; width: 18px; height: 18px; border: 0; padding: 0; border-radius: 50%; background: var(--td-surface-2); color: var(--td-muted); }
+.td-chip__x .td-icon { width: 12px; height: 12px; stroke-width: 3; }
+.td-chips-input { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 46px; padding: 6px 8px; border: 1px solid var(--td-line-strong); border-radius: 12px; background: var(--td-surface); }
+.td-chips-input:focus-within { border-color: var(--td-primary-500); box-shadow: var(--td-focus); }
+.td-chips-input .td-chip { min-height: 30px; min-width: 0; padding: 0 6px 0 10px; }
+.td-chips-input input { flex: 1; min-width: 80px; border: 0; outline: none; padding: 4px; background: transparent; }
+
+/* ---------- image upload with preview ---------- */
+.td-image-input { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; max-width: 260px; border-radius: var(--td-radius-lg); overflow: hidden; }
+.td-image-input > img { width: 100%; height: 100%; object-fit: cover; display: block; background: var(--td-surface-2); }
+.td-image-input .td-dropzone { height: 100%; justify-content: center; }
+.td-image-input__change { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); }

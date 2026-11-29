@@ -1,0 +1,28 @@
+/* cards, section headers, empty states */
+.td-card { background: var(--td-surface); border-radius: var(--td-radius-lg); box-shadow: var(--td-shadow-sm); padding: var(--td-space-5); }
+.td-card--flat { box-shadow: none; border: 1px solid var(--td-line); }
+.td-card--tint { background: var(--td-tint); box-shadow: none; }
+.td-card__title { display: flex; align-items: center; gap: 8px; font-size: var(--td-text-lg); font-weight: 700; margin-bottom: var(--td-space-3); }
+.td-card__title .td-icon { color: var(--td-primary-700); }
+
+.td-section-head { display: flex; align-items: center; justify-content: space-between; gap: var(--td-space-3); margin-bottom: var(--td-space-3); }
+.td-section-head__title { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: clamp(16px, 4.4vw, 19px); font-weight: 700; white-space: nowrap; }
+.td-section-head__title .td-icon { width: 26px; height: 26px; color: var(--td-primary-700); }
+
+.td-page-title { font-size: var(--td-text-2xl); font-weight: 800; margin: var(--td-space-2) 0 var(--td-space-1); }
+.td-page-sub { color: var(--td-muted); font-size: var(--td-text-sm); margin-bottom: var(--td-space-5); }
+
+.td-empty { display: flex; flex-direction: column; align-items: center; gap: var(--td-space-2); padding: 48px 20px; text-align: center; color: var(--td-muted); }
+.td-empty__icon { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--td-tint); color: var(--td-primary-600); margin-bottom: var(--td-space-2); }
+.td-empty__title { color: var(--td-text); font-weight: 700; font-size: var(--td-text-lg); }
+.td-empty .td-btn { margin-top: var(--td-space-3); }
+
+.td-kv { display: flex; justify-content: space-between; gap: var(--td-space-3); padding: 8px 0; font-size: var(--td-text-sm); word-break: break-all; }
+.td-kv > :first-child { color: var(--td-muted); }
+
+/* feature strip: icon + title + note, separated columns */
+.td-features { display: grid; grid-template-columns: repeat(3, 1fr); padding: var(--td-space-4) var(--td-space-1); border-radius: var(--td-radius-lg); background: var(--td-tint); }
+.td-features > div { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0 6px; text-align: center; font-size: var(--td-text-sm); font-weight: 600; }
+.td-features > div + div { border-left: 1px solid var(--td-primary-200); }
+.td-features small { color: var(--td-muted); font-size: var(--td-text-xs); font-weight: 400; }
+.td-features .td-icon { width: 26px; height: 26px; color: var(--td-primary-700); fill: currentColor; margin-bottom: 4px; }

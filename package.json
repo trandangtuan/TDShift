@@ -1,0 +1,51 @@
+{
+  "name": "@tdshift/ui",
+  "version": "0.1.0",
+  "description": "TDShift shared design system: tokens, CSS components, icons, React components and server-side HTML helpers",
+  "license": "UNLICENSED",
+  "keywords": [
+    "tdshift",
+    "design-system",
+    "react",
+    "css",
+    "components",
+    "vietnamese"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./styles.css": "./css/index.css",
+    "./bundle.css": "./dist/tdshift-ui.css",
+    "./react": {
+      "types": "./react/index.d.ts",
+      "default": "./react/index.js"
+    },
+    "./icons": {
+      "types": "./icons.d.ts",
+      "default": "./icons.js"
+    },
+    "./server": {
+      "types": "./server/index.d.ts",
+      "default": "./server/index.js"
+    },
+    "./assets/*": "./assets/*",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

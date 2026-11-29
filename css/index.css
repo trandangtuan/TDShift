@@ -1,0 +1,12 @@
+/* @tdshift/ui: import this one file. Order matters: tokens first. */
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
+@import './components/button.css';
+@import './components/surface.css';
+@import './components/form.css';
+@import './components/feedback.css';
+@import './components/overlay.css';
+@import './components/layout.css';
+@import './components/commerce.css';
+@import './components/landing.css';
