@@ -20,7 +20,8 @@
   "scripts": {
     "build": "node build.mjs",
     "build:npm": "node build-npm.mjs",
-    "pack:npm": "node build-npm.mjs && npm pack ./npm"
+    "pack:npm": "node build-npm.mjs && npm pack ./npm",
+    "release:github": "node release-github.mjs"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.0"
@@ -35,5 +36,11 @@
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.1",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
   }
 }

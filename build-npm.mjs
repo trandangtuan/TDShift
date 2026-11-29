@@ -43,12 +43,15 @@ await esbuild.build({
 
 // 4. types
 const tsconfig = path.join(out, 'tsconfig.types.json');
+const assetTypes = path.join(out, 'assets.types.d.ts'); // what Vite's client types say about `import x from '*.webp'`
+fs.writeFileSync(assetTypes, "declare module '*.webp' { const src: string; export default src; }\n");
 fs.writeFileSync(tsconfig, JSON.stringify({
   compilerOptions: {
     target: 'ES2022', module: 'ESNext', moduleResolution: 'Bundler', jsx: 'react-jsx', lib: ['ES2023', 'DOM', 'DOM.Iterable'],
     strict: true, skipLibCheck: true, declaration: true, emitDeclarationOnly: true,
-    rootDir: path.join(root, 'react'), outDir: path.join(out, 'react'), types: ['vite/client'],
+    rootDir: path.join(root, 'react'), outDir: path.join(out, 'react'), types: [],
   },
+  files: [assetTypes],
   include: [path.join(root, 'react')],
 }, null, 2));
 try {
@@ -56,6 +59,7 @@ try {
   execFileSync(process.execPath, [tsc, '-p', tsconfig], { stdio: 'inherit' });
 } finally {
   fs.rmSync(tsconfig, { force: true });
+  fs.rmSync(assetTypes, { force: true });
 }
 for (const f of fs.readdirSync(path.join(out, 'react')).filter((f) => f.endsWith('.d.ts'))) {
   const file = path.join(out, 'react', f);

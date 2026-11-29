@@ -5,43 +5,58 @@ Inside this repository the services use the source of `packages/ui` directly (it
 `build-npm.mjs` writes it to `packages/ui/npm/` (not kept, made again by every build), with the React components
 compiled to plain JavaScript, TypeScript types, the CSS, fonts, icons, assets and server helpers.
 
-## Each release
+## Each release (on GitHub, the way used now, 2026-11-29)
+
+Other projects install it from https://github.com/trandangtuan/TDShift (see "Install" in `README.md`). That
+repository is public and holds **only the UI library**, never the TDShift services:
+
+| On GitHub | What |
+|---|---|
+| branch `1.1` | the source of `packages/ui` (split out of the TDShift repository with `git subtree split`) |
+| branch `dist` | the built package (`packages/ui/npm/`), one commit per version |
+| tags `v<version>` | point at `dist` commits; `npm install "github:trandangtuan/TDShift#semver:^0.1.0"` uses them |
 
 ```bash
 cd packages/ui
 npm version patch --no-git-tag-version   # or minor / major (see CHANGELOG.md for which), changes package.json
-# write what changed in CHANGELOG.md
-npm run pack:npm                         # builds npm/ and makes tdshift-ui-<version>.tgz to look at or send
-npm publish ./npm                        # to the registry chosen below
+# write a "## <version> - <date>" section in CHANGELOG.md
+git add -A . && git commit -m "ui: <version>"   # in the TDShift repository (kept on this machine)
+npm run release:github                   # builds, checks, pushes 1.1 + dist + the tag
 ```
 
-`npm run build:npm` only builds `npm/`. `npm publish` refuses a version that is already published, so raise the
-version every time.
+`release:github` refuses when `packages/ui` has changes that are not committed, when the tag already exists, when
+`CHANGELOG.md` has no section for the version, or when the source commit would contain a service folder or `.env`.
 
-## Choosing the registry (once)
+The TDShift repository on this machine (all services) has **no remote of its own**. Its remote `github-ui` is the
+UI repository, and the hook `.git/hooks/pre-push` lets only `ui-src` (the split), `dist` and `v*` tags go there, so
+`git push github-ui main` cannot publish the services by mistake. Keep it that way, or give the services their own
+**private** repository.
 
-Settings shared by everyone go into `packages/ui/package.json`; `build-npm.mjs` copies `license`, `author`,
-`repository`, `homepage` and `publishConfig` into the published package. Tokens go into `~/.npmrc`, never into the
-repository.
+`npm run build:npm` only builds `npm/`; `npm run pack:npm` also makes `tdshift-ui-<version>.tgz` to look at or send.
 
-### GitHub Packages (the registry used, chosen 2026-11-29)
+## Later: a registry
+
+To install with a plain `npm install @tdshift/ui` (and `npm update`), publish `./npm` to a registry with
+`npm publish ./npm`. Settings shared by everyone go into `packages/ui/package.json`; `build-npm.mjs` copies
+`license`, `author`, `repository`, `homepage` and `publishConfig` into the published package. Tokens go into
+`~/.npmrc`, never into the repository.
+
+### GitHub Packages
 
 `packages/ui/package.json` already has `"publishConfig": { "registry": "https://npm.pkg.github.com" }`.
 
 1. **Owner.** GitHub Packages only accepts a scope equal to the GitHub owner, so `@tdshift/...` must be published by
-   the user or organisation named **`tdshift`**. Create a (free) organisation `tdshift` on GitHub and add the team.
-2. **Repository** (recommended). Add to `packages/ui/package.json`
-   `"repository": { "type": "git", "url": "https://github.com/tdshift/<repo>.git", "directory": "packages/ui" }`.
-   The package is then linked to that repository: it gets the repository's visibility, and people who can read
-   the repository can install it. Without it the package is private and access is given one by one on its page.
-3. **Token of the publisher.** A token (classic) with `write:packages` (and `read:packages`), once, in `~/.npmrc`
-   (not in the repository):
-   ```bash
-   npm config set //npm.pkg.github.com/:_authToken ghp_...
+   the user or organisation named **`tdshift`** (not `trandangtuan`). Create a (free) organisation `tdshift` and
+   move the repository there (Settings -> Transfer ownership).
+2. **Repository.** Add `"repository": { "type": "git", "url": "https://github.com/tdshift/<repo>.git" }` to
+   `packages/ui/package.json`, so the package gets the repository's visibility.
+3. **Token of the publisher:** a token (classic) with `write:packages`, once:
+   `npm config set //npm.pkg.github.com/:_authToken ghp_...`
+4. **Users:** a token with `read:packages` and, in their project's `.npmrc`:
    ```
-4. **Publish** as in "Each release" above. The package then appears under https://github.com/orgs/tdshift/packages.
-5. **Users:** see "Install" in `README.md` (a token with `read:packages` and a project `.npmrc`).
-   A private package can be given to people outside the organisation on its page: Package settings → Manage access.
+   @tdshift:registry=https://npm.pkg.github.com
+   //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+   ```
 
 ### Other registries
 

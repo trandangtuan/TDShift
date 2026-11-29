@@ -6,24 +6,19 @@ all look the same. All components are shown at **https://fit.tdshift.info/#/ui**
 
 ## Install
 
-The package is on **GitHub Packages**, which needs a login even to install:
+Straight from GitHub (no registry, no token). Each version is a tag `v<version>` on the branch `dist`, which holds
+the built package:
 
-1. On GitHub: Settings → Developer settings → Personal access tokens → **Tokens (classic)** → a token with the
-   scope `read:packages`. You must also have access to the package (be in the `tdshift` organisation or have been
-   given access).
-2. Next to your project's `package.json`, a file `.npmrc` (it has no secret in it, so it can be committed):
-   ```
-   @tdshift:registry=https://npm.pkg.github.com
-   //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
-   ```
-3. Put the token in the environment and install:
-   ```bash
-   export GITHUB_TOKEN=ghp_...        # or put it in your shell profile
-   npm install @tdshift/ui
-   ```
-   In GitHub Actions use `GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}` with `permissions: packages: read`.
+```bash
+npm install "github:trandangtuan/TDShift#semver:^0.1.0"   # newest 0.1.x
+npm install "github:trandangtuan/TDShift#v0.1.0"          # exactly 0.1.0
+```
 
-Updates: `npm update @tdshift/ui` (see `CHANGELOG.md` before a new minor or major version).
+It is installed as `@tdshift/ui` (`"@tdshift/ui": "github:trandangtuan/TDShift#semver:^0.1.0"` in `package.json`).
+To move to a newer version, run the same command again, with a new range for a new minor or major version (read
+`CHANGELOG.md` first). The versions are listed at https://github.com/trandangtuan/TDShift/tags.
+
+The branch `1.1` is the source; do not install it (it must be built first).
 
 React is a peer dependency (React 19). It is only needed for `@tdshift/ui/react`.
 
