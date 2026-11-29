@@ -39,7 +39,7 @@ execFileSync(process.execPath, [path.join(root, 'build-npm.mjs')], { cwd: root, 
 let srcCommit;
 if (prefix) {
   console.log(`splitting ${prefix} out of the repository (only this folder goes to GitHub)...`);
-  srcCommit = git(['subtree', 'split', `--prefix=${prefix}`], { stdio: ['ignore', 'pipe', 'ignore'] }).split('\n').pop();
+  srcCommit = git(['subtree', 'split', `--prefix=${prefix}`], { cwd: top, stdio: ['ignore', 'pipe', 'ignore'] }).split('\n').pop();
   git(['update-ref', 'refs/heads/ui-src', srcCommit]);
 } else {
   srcCommit = git(['rev-parse', 'HEAD']);
