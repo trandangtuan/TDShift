@@ -1,0 +1,83 @@
+/* TDShift design tokens: the only place where colours, sizes and fonts are defined. */
+:root {
+  /* brand: blue, from the TDShift logo */
+  --td-primary-50: #f2f4ff;
+  --td-primary-100: #e8ecff;
+  --td-primary-200: #d2dafb;
+  --td-primary-300: #b2bff8;
+  --td-primary-400: #8b9ffa;
+  --td-primary-500: #5c78f6;
+  --td-primary-600: #3a5bed;
+  --td-primary-700: #2848d9;
+  --td-primary-800: #213cb6;
+  /* the logo: sky blue -> blue -> indigo (start kept dark enough for white text) */
+  --td-grad: linear-gradient(95deg, #2f86ee 0%, #3355ef 50%, #3014d2 100%);
+  --td-grad-soft: linear-gradient(180deg, #e9edff 0, #f4f6ff 340px, var(--td-bg) 620px);
+
+  /* text & surfaces */
+  --td-text: #1b213a;
+  --td-text-2: #484e68;
+  --td-muted: #686c80;
+  --td-bg: #f9fafe;
+  --td-surface: #ffffff;
+  --td-surface-2: #f2f3f7;
+  --td-tint: var(--td-primary-100);
+  --td-line: #e8ebf6;
+  --td-line-strong: #d4d8e8;
+
+  /* status */
+  --td-success: #1d7a45;
+  --td-success-bg: #e8f7ee;
+  --td-danger: #c62828;
+  --td-danger-bg: #fdecec;
+  --td-warning: #9a5b00;
+  --td-warning-bg: #fff4e0;
+  --td-info: var(--td-primary-700);
+  --td-info-bg: var(--td-primary-100);
+
+  /* terminal / code (Workspace) */
+  --td-term-bg: #121731;
+  --td-term-fg: #e4e7f5;
+  --td-term-cursor: var(--td-primary-400);
+  --td-term-selection: rgba(139, 159, 250, .35);
+
+  /* type */
+  --td-font: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --td-text-xs: 12px;
+  --td-text-sm: 14px;
+  --td-text-md: 15px;
+  --td-text-lg: 17px;
+  --td-text-xl: 20px;
+  --td-text-2xl: 26px;
+  --td-text-3xl: clamp(26px, 6.5vw, 36px);
+
+  /* shape */
+  --td-radius-sm: 10px;
+  --td-radius-md: 14px;
+  --td-radius-lg: 18px;
+  --td-radius-xl: 24px;
+  --td-radius-pill: 999px;
+
+  /* spacing (4 px grid) */
+  --td-space-1: 4px;
+  --td-space-2: 8px;
+  --td-space-3: 12px;
+  --td-space-4: 16px;
+  --td-space-5: 20px;
+  --td-space-6: 24px;
+  --td-space-8: 32px;
+  --td-space-10: 40px;
+
+  /* depth */
+  --td-shadow-sm: 0 1px 2px rgba(20, 31, 80, .06), 0 4px 16px rgba(43, 74, 214, .06);
+  --td-shadow-md: 0 8px 28px rgba(43, 74, 214, .12);
+  --td-shadow-lg: 0 18px 50px rgba(10, 23, 80, .22);
+  --td-shadow-cta: 0 12px 28px rgba(40, 72, 217, .35);
+  --td-focus: 0 0 0 3px rgba(58, 91, 237, .35);
+
+  /* layout */
+  --td-header-h: 64px;
+  --td-tabbar-h: 66px;
+  --td-container: 1120px;
+  --td-ease: cubic-bezier(.2, .7, .2, 1);
+}
