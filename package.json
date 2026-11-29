@@ -21,7 +21,8 @@
     "build": "node build.mjs",
     "build:npm": "node build-npm.mjs",
     "pack:npm": "node build-npm.mjs && npm pack ./npm",
-    "release:github": "node release-github.mjs"
+    "release:github": "node release-github.mjs",
+    "screenshots": "node docs/screenshots.mjs"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "^5.3.0"
@@ -41,6 +42,9 @@
     "@types/react": "^19.3.1",
     "@types/react-dom": "^19.3.0",
     "esbuild": "^0.28.2",
+    "playwright-core": "^1.65.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "^7.0.2"
   }
 }
